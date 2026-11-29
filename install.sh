@@ -27,7 +27,21 @@ ask() { [ "$YES" = 1 ] && return 0; read -r -p "$1 [J/n] " a; [ -z "$a" ] || [ "
 die() { echo "✗ $*" >&2; exit 1; }
 SUDO=""; [ "$(id -u)" -ne 0 ] && SUDO="sudo"
 
-echo; echo "${B}ViuCore – Installation${N}"; echo
+# ViuCore-Schriftzug im Verlauf Minze → Violett (ohne Farben, wenn das Terminal keine kann)
+farbe() { [ "$(tput colors 2>/dev/null || echo 0)" -ge 256 ] && tput setaf "$1" 2>/dev/null || true; }
+banner() {
+  echo
+  farbe 122; echo "   ██╗   ██╗██╗██╗   ██╗ ██████╗ ██████╗ ██████╗ ███████╗"
+  farbe 121; echo "   ██║   ██║██║██║   ██║██╔════╝██╔═══██╗██╔══██╗██╔════╝"
+  farbe 115; echo "   ██║   ██║██║██║   ██║██║     ██║   ██║██████╔╝█████╗  "
+  farbe 111; echo "   ╚██╗ ██╔╝██║██║   ██║██║     ██║   ██║██╔══██╗██╔══╝  "
+  farbe 105; echo "    ╚████╔╝ ██║╚██████╔╝╚██████╗╚██████╔╝██║  ██║███████╗"
+  farbe 141; echo "     ╚═══╝  ╚═╝ ╚═════╝  ╚═════╝ ╚═════╝ ╚═╝  ╚═╝╚══════╝"
+  echo "${N}"
+  echo "   ${B}Wand-Display für Home Assistant${N}  ·  Beta  ·  Installation"
+  echo
+}
+banner
 
 # ---------- Voraussetzungen ----------
 [ "$(uname -s)" = Linux ] || die "Dieses Skript ist für Linux (z. B. Raspberry Pi OS)."
@@ -84,18 +98,30 @@ for i in $(seq 1 60); do
 done
 curl -fsS "http://localhost:$PORT/api/health" >/dev/null 2>&1 || die "ViuCore antwortet nicht – Protokoll ansehen: cd $DIR && $DOCKER compose logs viucore"
 
-IP=$(hostname -I 2>/dev/null | awk '{print $1}')
+# IP-Adresse für den Hinweis – `hostname -I` gibt es nicht überall (z. B. Alpine); darf nie zum Abbruch führen
+IP=$( { hostname -I 2>/dev/null || ip -4 route get 1.1.1.1 2>/dev/null | awk '{for(i=1;i<=NF;i++) if($i=="src"){print $(i+1); exit}}' || true; } | awk '{print $1}' ) || IP=""
 echo
-echo "${B}✓ ViuCore läuft.${N}"
+farbe 121; echo "  ✓ ViuCore läuft.${N}"
 echo
 if [ "$UPDATE" = 1 ]; then
   echo "  Aktualisiert. Weiter wie gewohnt unter  http://${IP:-<rechner>}:$PORT"
 else
-  echo "  Jetzt im Browser öffnen:   http://${IP:-<rechner>}:$PORT"
+  echo "  Jetzt im Browser öffnen:   ${B}http://${IP:-<rechner>}:$PORT${N}"
   echo "  Der Einrichtungs-Assistent führt dich durch Konto, Home Assistant, Räume und Tablets."
-  i=0; while [ ! -f "$DIR/data/einrichtungscode.txt" ] && [ $i -lt 10 ]; do sleep 1; i=$((i+1)); done
-  [ -f "$DIR/data/einrichtungscode.txt" ] && echo "  Einrichtungscode:          ${B}$(cat "$DIR/data/einrichtungscode.txt")${N}  (wird beim ersten Konto abgefragt)"
+  # Einrichtungscode (legt ViuCore beim ersten Start an) – groß anzeigen, wird beim ersten Konto abgefragt
+  i=0; while [ ! -s "$DIR/data/einrichtungscode.txt" ] && [ $i -lt 20 ]; do sleep 1; i=$((i+1)); done
+  CODE=$(tr -d ' \r\n' < "$DIR/data/einrichtungscode.txt" 2>/dev/null || true)
+  echo
+  if [ -n "$CODE" ]; then
+    farbe 141; echo "  ╭────────────────────────────────────────╮"
+    echo "  │  ${N}Einrichtungscode:  ${B}$(echo "$CODE" | cut -c1-4)-$(echo "$CODE" | cut -c5-8)${N}$(farbe 141)          │"
+    echo "  ╰────────────────────────────────────────╯${N}"
+    echo "  Den Code fragt der Assistent beim Anlegen des ersten Kontos ab."
+  else
+    echo "  Einrichtungscode: steht gleich im Protokoll:  $DOCKER logs viucore 2>&1 | grep Einrichtungscode"
+  fi
 fi
+echo
 echo "  Daten liegen in:           $DIR/data"
 echo "  Updates später:            Verwaltung → Updates (oder: bash install.sh --update)"
 echo
