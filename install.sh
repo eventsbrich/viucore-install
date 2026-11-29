@@ -6,7 +6,7 @@
 #   bash install.sh --dir /opt/viucore --port 8090
 #   bash install.sh --update      vorhandene Installation auf die neueste Version bringen
 #
-# Erzeugt von apps/web/scripts/make-install.mjs (ViuCore 0.95.4) – nicht von Hand ändern.
+# Erzeugt von apps/web/scripts/make-install.mjs (ViuCore 0.95.6) – nicht von Hand ändern.
 set -euo pipefail
 
 DIR="${HOME}/viucore"; PORT=8080; YES=0; UPDATE=0
