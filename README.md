@@ -73,6 +73,10 @@ curl -fsSLO https://raw.githubusercontent.com/eventsbrich/viucore-install/main/i
 bash install.sh
 ```
 
+Neue Installationen folgen dem Beta-Kanal. Die [Beta-Releases](https://github.com/eventsbrich/viucore-install/releases) bieten auch Installer für feste Versionen.
+
+Bei vorhandenen Installationen aktualisiert das Skript das in `compose.yaml` eingetragene Image. Wenn du von `:latest` in den Beta-Kanal wechseln möchtest, ändere den ViuCore-Image-Tag dort auf `:beta` und führe `bash install.sh --update` aus.
+
 Das Skript erledigt alles selbst und fragt nur nach, wenn es etwas installieren möchte:
 
 | Schritt | Was passiert |
