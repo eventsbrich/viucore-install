@@ -98,15 +98,20 @@ for i in $(seq 1 60); do
 done
 curl -fsS "http://localhost:$PORT/api/health" >/dev/null 2>&1 || die "ViuCore antwortet nicht – Protokoll ansehen: cd $DIR && $DOCKER compose logs viucore"
 
-# IP-Adresse für den Hinweis – `hostname -I` gibt es nicht überall (z. B. Alpine); darf nie zum Abbruch führen
-IP=$( { hostname -I 2>/dev/null || ip -4 route get 1.1.1.1 2>/dev/null | awk '{for(i=1;i<=NF;i++) if($i=="src"){print $(i+1); exit}}' || true; } | awk '{print $1}' ) || IP=""
+# IP-Adresse für den Hinweis: die Adresse, über die der Rechner ins Netz geht (nicht die von Docker, 172.17.x).
+# `hostname -I` gibt es nicht überall (z. B. Alpine) – nichts davon darf zum Abbruch führen.
+IP=$(ip -4 route get 1.1.1.1 2>/dev/null | awk '{for(i=1;i<=NF;i++) if($i=="src"){print $(i+1); exit}}' || true)
+[ -n "$IP" ] || IP=$(hostname -I 2>/dev/null | tr ' ' '\n' | grep -Ev '^(172\.(1[7-9]|2[0-9]|3[01])\.|127\.|$)' | head -1 || true)
+# Läuft das Skript selbst in einem Container, kennt es Adresse und Port des Rechners nicht
+IM_CONTAINER=0; [ -f /.dockerenv ] || [ -f /run/.containerenv ] && IM_CONTAINER=1 && IP=""
 echo
 farbe 121; echo "  ✓ ViuCore läuft.${N}"
 echo
 if [ "$UPDATE" = 1 ]; then
   echo "  Aktualisiert. Weiter wie gewohnt unter  http://${IP:-<rechner>}:$PORT"
 else
-  echo "  Jetzt im Browser öffnen:   ${B}http://${IP:-<rechner>}:$PORT${N}"
+  echo "  Jetzt im Browser öffnen:   ${B}http://${IP:-<IP-des-Rechners>}:$PORT${N}"
+  [ "$IM_CONTAINER" = 1 ] && echo "  (Installiert in einem Container – Adresse und weitergeleiteten Port des Gastgebers verwenden.)"
   echo "  Der Einrichtungs-Assistent führt dich durch Konto, Home Assistant, Räume und Tablets."
   # Einrichtungscode (legt ViuCore beim ersten Start an) – groß anzeigen, wird beim ersten Konto abgefragt
   i=0; while [ ! -s "$DIR/data/einrichtungscode.txt" ] && [ $i -lt 20 ]; do sleep 1; i=$((i+1)); done
