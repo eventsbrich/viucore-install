@@ -1,0 +1,277 @@
+<p align="right"><a href="README.md">Deutsch</a> · <b>English</b></p>
+
+<p align="center">
+  <img src="bilder/banner-en.svg" alt="ViuCore – wall display for Home Assistant" width="100%">
+</p>
+
+<p align="center">
+  <b>Tablets on the wall that show what is going on at home</b> – energy, weather, devices, cameras –<br>
+  and switch lights, blinds and more with a single tap. Runs in your home, no cloud.
+</p>
+
+<p align="center">
+  <a href="#2-install"><b>Install</b></a> ·
+  <a href="#3-the-setup-assistant"><b>Setup</b></a> ·
+  <a href="#4-tablet-on-the-wall"><b>Tablet</b></a> ·
+  <a href="#8-troubleshooting"><b>Help</b></a> ·
+  <a href="https://github.com/eventsbrich/viucore-install/issues"><b>Feedback</b></a>
+</p>
+
+> [!NOTE]
+> **ViuCore is a beta version.** Features may still change and bugs are possible – please back up regularly (Administration → Backup) and [report problems or wishes here](https://github.com/eventsbrich/viucore-install/issues).
+>
+> The interface is currently being translated: the installer speaks English, the screenshots below still show the German interface.
+
+---
+
+## Contents
+
+1. [What you need](#1-what-you-need)
+2. [Install](#2-install)
+3. [The setup assistant](#3-the-setup-assistant)
+4. [Tablet on the wall](#4-tablet-on-the-wall)
+5. [Phone app with widgets](#5-phone-app-with-widgets)
+6. [Updates](#6-updates)
+7. [Secure connection (HTTPS)](#7-secure-connection-https)
+8. [Troubleshooting](#8-troubleshooting)
+9. [Uninstall](#9-uninstall)
+10. [License, feedback and support](#10-license-feedback-and-support)
+
+---
+
+## 1. What you need
+
+ViuCore runs on a small computer in your home network – for example a Raspberry Pi. The tablets on the wall and your phone connect to it. **A running Home Assistant in the same network is required.**
+
+### Computer for ViuCore
+
+| | Minimum | Recommended |
+|---|---|---|
+| **Computer** | Raspberry Pi 4 with 2 GB RAM | Raspberry Pi 5 with 4 GB (8 GB if other services run on it) |
+| **Storage** | microSD, 16 GB, class A2 · 2 GB free | SSD (USB or NVMe) · 8 GB free |
+| **System** | 64-bit Linux: Raspberry Pi OS, Debian 12, Ubuntu 22.04+ | Raspberry Pi OS Lite (64-bit) |
+| **Network** | Wi-Fi | Ethernet cable, fixed IP address in the router |
+| **Power** | Original power supply | Original power supply (Pi 5: 27 W), ideally on a UPS |
+
+> [!TIP]
+> ViuCore itself needs only about **150 MB of RAM** and hardly any computing power. It runs happily next to ioBroker, Node-RED or other services on the same computer. A regular Linux PC (amd64) works just as well.
+
+### Wall tablet and phone
+
+| | Minimum | Recommended |
+|---|---|---|
+| **Wall tablet** | Android 7 or Fire OS 7, 2 GB RAM | Amazon Fire HD 10 (2021 or newer) or Android tablet with Android 11+, 3 GB RAM |
+| **Phone** | Android 7 – pages, swiping, widgets | a current Android phone |
+| **Administration** | PC, laptop or tablet with a current browser (Chrome, Edge, Firefox, Safari) | |
+
+Tablets and phones must be in your **home network**, not in the guest Wi-Fi.
+
+---
+
+## 2. Install
+
+Log in to the computer (on a Raspberry Pi usually via SSH, e.g. `ssh pi@raspberrypi.local`) and enter these two commands:
+
+```bash
+curl -fsSLO https://raw.githubusercontent.com/eventsbrich/viucore-install/main/install.sh
+bash install.sh --lang en
+```
+
+The script does everything by itself and only asks when it wants to install something:
+
+| Step | What happens |
+|---|---|
+| **Check** | Linux, 64-bit (arm64 or amd64), `curl` available |
+| **Docker** | If Docker is missing, it asks and installs it with the official script from get.docker.com |
+| **Folder** | creates `~/viucore` with `compose.yaml` and `data/` |
+| **Download** | downloads ViuCore and the update helper – takes a few minutes |
+| **Start** | starts both and waits until ViuCore responds |
+
+At the end you see the **address** for your browser and the **setup code**:
+
+<p align="center"><img src="bilder/01-installation.png" alt="Output of the install script with address and setup code" width="720"></p>
+
+> [!IMPORTANT]
+> **You need the setup code right in the first step.** It prevents anyone else in your network from creating the admin account before you. If you no longer see it: `docker logs viucore | grep -i code` or the file `~/viucore/data/einrichtungscode.txt`.
+
+**More options**
+
+```bash
+bash install.sh --yes                 # no questions
+bash install.sh --port 8090           # another port if 8080 is taken
+bash install.sh --dir /opt/viucore    # another folder
+bash install.sh --update              # update an existing installation
+```
+
+> [!NOTE]
+> If Docker was just installed, `docker` may still report "permission denied" without `sudo`. Log out and back in once and run the script again.
+
+---
+
+## 3. The setup assistant
+
+Open the address shown in your PC's browser, e.g. `http://192.168.1.20:8080`. The assistant guides you through six steps – every step can be changed later in the administration.
+
+<table>
+<tr>
+<td width="50%" valign="top">
+
+### Step 1 – Account
+
+- Enter the **setup code** from the installation (case and hyphen don't matter)
+- **User name** and **password** (at least 8 characters) – this is your admin login
+- **Greeting**, e.g. "The Millers" – appears on the start pages
+- Read the **license terms** and tick the box
+
+Then **create the account**.
+
+</td>
+<td width="50%" valign="top"><img src="bilder/02-konto.png" alt="Step 1: create account"></td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+
+### Step 2 – Connect Home Assistant
+
+ViuCore looks for Home Assistant at the usual addresses and suggests one. Otherwise enter it yourself – usually `http://homeassistant.local:8123` or `http://<IP-of-HA>:8123`.
+
+**Sign in to Home Assistant** opens the regular Home Assistant login page. Sign in with a HA user – ViuCore gets its own access, which you can revoke any time in Home Assistant under *Profile → Security*. **No token needs to be copied.**
+
+</td>
+<td width="50%" valign="top"><img src="bilder/03-home-assistant.png" alt="Step 2: connect Home Assistant"></td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+
+### Step 3 – Pages
+
+ViuCore shows what it found in Home Assistant and builds a first **start page** with a living sky, clock, weather and switches.
+
+From the **areas** in Home Assistant it can also create **a page for each room** – just tick the rooms you want and **create pages**.
+
+</td>
+<td width="50%" valign="top"><img src="bilder/04-verbunden.png" alt="Step 3: create pages from rooms"></td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+
+### Step 4 – Look
+
+- **Dark**, **light** or **automatic** (light during the day, dark in the evening)
+- **Accent colour** for buttons and highlights
+
+Can be changed any time under *Administration → Design*.
+
+</td>
+<td width="50%" valign="top"><img src="bilder/05-aussehen.png" alt="Step 4: choose the look"></td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+
+### Step 5 – Tablet
+
+Shows how to add a wall tablet – in detail in [section 4](#4-tablet-on-the-wall). You can also do this later, skipping is fine.
+
+</td>
+<td width="50%" valign="top"><img src="bilder/06-tablet.png" alt="Step 5: tablet on the wall"></td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+
+### Step 6 – Done
+
+ViuCore is set up. Good next steps:
+
+- **Design pages** – *Administration → Pages*, place widgets by dragging
+- **Cloud backup** – *Administration → Backup* (Synology, OneDrive, Google Drive)
+- **E-mail alerts** – *Administration → E-mail*, when a tablet goes offline
+- **Family & photos** – family board, photo frame as screensaver
+
+</td>
+<td width="50%" valign="top"><img src="bilder/07-fertig.png" alt="Step 6: done"></td>
+</tr>
+</table>
+
+---
+
+## 4. Tablet on the wall
+
+1. **Get the app:** On the tablet, open `http://<viucore-address>:8080/app` in the browser and install the app **"ViuCore Display"** (Android and Fire tablets). Without the app it also works in the browser at `http://<viucore-address>:8080/d`.
+2. **Read the code:** The app finds ViuCore in your home network by itself and shows a **4-digit code**.
+3. **Pair:** On your PC, enter the code under **Administration → Tablets**, give the tablet a name and assign a page – done.
+
+> [!TIP]
+> **Fire tablets:** When installing for the first time, the tablet asks whether apps from unknown sources are allowed – allow it once for the browser. The app keeps the screen on, starts by itself after a reboot and charges the battery gently (e.g. 20–80 %) if the charger is plugged into a switchable socket.
+
+---
+
+## 5. Phone app with widgets
+
+The **"ViuCore Display"** app also runs on phones. There it shows the **phone pages** (under *Administration → Pages* with the "Phone" filter), lets you **swipe** between pages and brings **Android widgets** for the home screen:
+
+- **Switch** – one device, tap to switch
+- **Value** – e.g. temperature, power or battery
+- **Scene bar** – up to four buttons
+
+Pair it like a tablet. Then long-press the home screen → *Widgets* → *ViuCore Display* and choose devices.
+
+---
+
+## 6. Updates
+
+Under **Administration → Updates** ViuCore shows new versions with their changes, and you install them **with one click**. If a new version does not start properly, ViuCore automatically goes back to the previous one.
+
+Alternatively on the computer:
+
+```bash
+bash install.sh --update
+```
+
+Your pages, settings and paired tablets are kept.
+
+---
+
+## 7. Secure connection (HTTPS)
+
+Under **Administration → HTTPS** you switch on an encrypted connection in your home network (port **8443**). ViuCore creates its own certificate authority for this. The tablet app picks it up automatically; for PC browsers ViuCore shows how to install the certificate once.
+
+---
+
+## 8. Troubleshooting
+
+| Problem | Solution |
+|---|---|
+| `Port 8080 is already in use` | `bash install.sh --port 8090`, then `http://<computer>:8090` |
+| `docker: permission denied` | log out and back in once, or prefix with `sudo` |
+| Setup code lost | `docker logs viucore \| grep -i code` or `~/viucore/data/einrichtungscode.txt` |
+| "Create account" does not continue | tick the license terms; password at least 8 characters, both entries identical |
+| Home Assistant is not found | enter the address manually, e.g. `http://192.168.1.10:8123` – don't forget port `8123` |
+| Tablet shows no code | Is the tablet in the same network as ViuCore (not the guest Wi-Fi)? Otherwise open `http://<computer>:8080/d` in the browser |
+| ViuCore does not respond | check the log: `cd ~/viucore && docker compose logs viucore` |
+
+Not listed? [Report a problem](https://github.com/eventsbrich/viucore-install/issues/new?title=%5BFehler%5D%20&labels=fehler) – or in ViuCore under *Administration → Feedback & wishes*.
+
+---
+
+## 9. Uninstall
+
+```bash
+cd ~/viucore && docker compose down
+rm -rf ~/viucore          # also deletes all data and settings!
+```
+
+Best download a backup under *Administration → Backup* first.
+
+---
+
+## 10. License, feedback and support
+
+- **License:** ViuCore is not open-source software. The terms of use are available after installation at `http://<computer>:8080/lizenz`. License keys are currently **not required** – all features and any number of tablets.
+- **Feedback & wishes:** in ViuCore under *Administration → Feedback & wishes* or directly [here on GitHub](https://github.com/eventsbrich/viucore-install/issues). Vote for wishes with 👍.
+- **Found a security issue?** Please don't post it publicly – e-mail events@brich.me.
+
+<p align="center">
+  <br>
+  Like ViuCore? A donation makes me happy:<br><br>
+  <a href="https://www.paypal.me/DennisBrich"><img src="https://img.shields.io/badge/Donate_with_PayPal-ffc439?style=for-the-badge&logo=paypal&logoColor=111111&labelColor=ffc439" alt="Donate with PayPal"></a>
+</p>

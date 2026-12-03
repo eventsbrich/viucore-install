@@ -1,3 +1,5 @@
+<p align="right"><b>Deutsch</b> · <a href="README.en.md">English</a></p>
+
 <p align="center">
   <img src="bilder/banner.svg" alt="ViuCore – Wand-Display für Home Assistant" width="100%">
 </p>
@@ -70,7 +72,7 @@ Melde dich am Rechner an (beim Raspberry Pi meist per SSH, z. B. `ssh pi@raspber
 
 ```bash
 curl -fsSLO https://raw.githubusercontent.com/eventsbrich/viucore-install/main/install.sh
-bash install.sh
+bash install.sh --lang de
 ```
 
 Neue Installationen folgen dem Beta-Kanal. Die [Beta-Releases](https://github.com/eventsbrich/viucore-install/releases) bieten auch Installer für feste Versionen.
