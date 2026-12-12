@@ -24,7 +24,7 @@
 
 ## Funktionen
 
-<p align="center"><img src="bilder/funktionen/en-demo-home.png" alt="Startseite mit Uhr, Wetter, Licht, Rollos, Saugroboter und Müllkachel" width="100%"></p>
+<p align="center"><img src="bilder/funktionen/de-demo-home.png" alt="Startseite mit Uhr, Wetter, Licht, Rollos, Saugroboter und Müllkachel" width="100%"></p>
 
 | | |
 |---|---|
@@ -33,9 +33,9 @@
 | 🌐 **Netzwerk (UniFi)** | Router, Switches, Access Points und alle Geräte live – als Baum, Rack, Kacheln oder in 3D über die Etagen. Firewall und VLANs in sechs Ansichten. ViuCore liest nur mit. |
 | 🧩 **Über 50 Widgets** | Licht, Rollos, Saugroboter, Mähroboter, Szenen, Timer, Messuhren, Kameras, Wetter, Müll, Familienkalender, Fotorahmen und mehr. |
 
-<table><tr><td width="50%"><img src="bilder/funktionen/en-demo-energie.png" alt="Energiefluss" width="100%"><br><sub>Energiefluss mit PV, Akku, Netz und Wallbox</sub></td><td width="50%"><img src="bilder/funktionen/de-detail-verbrauch.png" alt="Verlauf" width="100%"><br><sub>Antippen öffnet den Verlauf</sub></td></tr></table>
+<table><tr><td width="50%"><img src="bilder/funktionen/de-demo-energie.png" alt="Energiefluss" width="100%"><br><sub>Energiefluss mit PV, Akku, Netz und Wallbox</sub></td><td width="50%"><img src="bilder/funktionen/de-detail-verbrauch.png" alt="Verlauf" width="100%"><br><sub>Antippen öffnet den Verlauf</sub></td></tr></table>
 <table><tr><td width="50%"><img src="bilder/funktionen/de-netz-etagen.png" alt="Netzwerk in 3D" width="100%"><br><sub>Netzwerk in 3D über die Etagen (Beispielnetz)</sub></td><td width="50%"><img src="bilder/funktionen/de-netz-firewall.png" alt="Firewall" width="100%"><br><sub>Firewall und VLANs (Beispielnetz)</sub></td></tr></table>
-<table><tr><td width="50%"><img src="bilder/funktionen/de-netz-rack.png" alt="Switch-Ports" width="100%"><br><sub>Switch-Ports und WLAN-Kanäle (Beispielnetz)</sub></td><td width="50%"><img src="bilder/funktionen/en-demo-grill.png" alt="Grill-Seite" width="100%"><br><sub>Eigene Seiten, z. B. für den Grill</sub></td></tr></table>
+<table><tr><td width="50%"><img src="bilder/funktionen/de-netz-rack.png" alt="Switch-Ports" width="100%"><br><sub>Switch-Ports und WLAN-Kanäle (Beispielnetz)</sub></td><td width="50%"><img src="bilder/funktionen/de-demo-grill.png" alt="Grill-Seite" width="100%"><br><sub>Eigene Seiten, z. B. für den Grill</sub></td></tr></table>
 
 <sub>Alle Bilder zeigen Beispielwerte.</sub>
 
