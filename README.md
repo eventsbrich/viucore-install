@@ -24,7 +24,7 @@
 
 ## Funktionen
 
-<p align="center"><img src="bilder/funktionen/de-demo-home.png" alt="Startseite mit Uhr, Wetter, Licht, Rollos, Saugroboter und Müllkachel" width="100%"></p>
+<p align="center"><img src="bilder/funktionen/de-demo-home.png" alt="Startseite mit Uhr, Wetter, Saugroboter, Licht, Wallbox, Müllkachel und Autos" width="100%"></p>
 
 | | |
 |---|---|
