@@ -24,6 +24,25 @@
 
 ---
 
+## Features
+
+<p align="center"><img src="bilder/funktionen/en-demo-home.png" alt="Home page with clock, weather, lights, blinds, robot vacuum and bin day" width="100%"></p>
+
+| | |
+|---|---|
+| ⚡ **Energy** | Animated energy flow with solar, home battery, grid and EV charger, daily totals and wallbox modes. With a second meter for a heat pump tariff you see how much heat pump power came from solar and how much from the grid. |
+| 👆 **Tap any value** | History from 1 hour to 1 year with min, max, average, daily totals and a table. |
+| 🌐 **Network (UniFi)** | Gateway, switches, access points and every device live – as a tree, rack, tiles or in 3D across your floors. Firewall and VLANs in six views. ViuCore only reads. |
+| 🧩 **More than 50 widgets** | Lights, blinds, robot vacuum, mower, scenes, timers, gauges, cameras, weather, bin day, family calendar, photo frame and more. |
+
+<table><tr><td width="50%"><img src="bilder/funktionen/en-demo-energie.png" alt="Energy flow" width="100%"><br><sub>Energy flow with solar, battery, grid and EV charger</sub></td><td width="50%"><img src="bilder/funktionen/en-demo-detail.png" alt="History" width="100%"><br><sub>Tap a value to open its history</sub></td></tr></table>
+<table><tr><td width="50%"><img src="bilder/funktionen/en-netz-etagen.png" alt="Network in 3D" width="100%"><br><sub>Your network in 3D across the floors (sample network)</sub></td><td width="50%"><img src="bilder/funktionen/en-netz-firewall.png" alt="Firewall" width="100%"><br><sub>Firewall and VLANs (sample network)</sub></td></tr></table>
+<table><tr><td width="50%"><img src="bilder/funktionen/en-detail-server.png" alt="Server history" width="100%"><br><sub>Server and hardware history</sub></td><td width="50%"><img src="bilder/funktionen/en-demo-grill.png" alt="Grill page" width="100%"><br><sub>Pages for anything, e.g. your grill</sub></td></tr></table>
+
+<sub>All pictures show sample values.</sub>
+
+---
+
 ## Contents
 
 1. [What you need](#1-what-you-need)
