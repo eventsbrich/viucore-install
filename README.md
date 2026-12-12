@@ -37,7 +37,7 @@
 <table><tr><td width="50%"><img src="bilder/funktionen/de-netz-etagen.png" alt="Netzwerk in 3D" width="100%"><br><sub>Netzwerk in 3D über die Etagen (Beispielnetz)</sub></td><td width="50%"><img src="bilder/funktionen/de-netz-firewall.png" alt="Firewall" width="100%"><br><sub>Firewall und VLANs (Beispielnetz)</sub></td></tr></table>
 <table><tr><td width="50%"><img src="bilder/funktionen/de-netz-rack.png" alt="Switch-Ports" width="100%"><br><sub>Switch-Ports und WLAN-Kanäle (Beispielnetz)</sub></td><td width="50%"><img src="bilder/funktionen/de-demo-grill.png" alt="Grill-Seite" width="100%"><br><sub>Eigene Seiten, z. B. für den Grill</sub></td></tr></table>
 
-<sub>Alle Bilder zeigen Beispielwerte.</sub>
+<sub>Die Netzwerk-Bilder zeigen ein Beispielnetz, die übrigen Bilder zum Teil Beispielwerte.</sub>
 
 ---
 
