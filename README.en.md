@@ -85,6 +85,40 @@ ViuCore runs on a small computer in your home network – for example a Raspberr
 
 Tablets and phones must be in your **home network**, not in the guest Wi-Fi.
 
+### What Home Assistant needs
+
+ViuCore shows what Home Assistant knows. Most widgets therefore only need the integration you already use for your device. **Built-in** = directly in Home Assistant under *Settings → Devices & services*, **HACS** = via the community store, **Add-on** = Home Assistant add-on or separate service.
+
+| Feature | Needs in Home Assistant | Source |
+|---|---|---|
+| Clock, text, countdown, guest Wi-Fi, web page, menu, family board, meal plan | nothing | – |
+| Weather, forecast | a weather integration, e.g. Met.no (default), OpenWeatherMap | Built-in |
+| Sun & moon, 3D house | Sun (`sun`, default) | Built-in |
+| Lights, switches, scenes, covers, thermostats, fans, selects | the integration of your devices, e.g. Zigbee, Z-Wave, Shelly, Hue | Built-in or HACS |
+| Robot vacuum, lawn mower | the manufacturer's integration, e.g. Ecovacs, Roborock, Landroid Cloud | Built-in or HACS |
+| Timer | “Timer” helper | Built-in |
+| Music / media | any media player, e.g. Sonos, Spotify, Cast | Built-in |
+| Alexa | **Alexa Devices** or **Alexa Media Player** (also shows title, cover, alarms) | Built-in / HACS |
+| Voice assistant | Home Assistant Assist; for Claude as the agent the **Anthropic** integration | Built-in |
+| Start a flow | Node-RED or n8n | Add-on |
+| Lock & gate, alarm panel, camera | the integration of the lock, alarm system or camera | Built-in or HACS |
+| Energy flow, battery, gauge, history, value, value list | power and energy sensors, e.g. Huawei Solar, SMA, Fronius, Shelly, meter readers | Built-in or HACS |
+| Electricity price | aWATTar (DE/AT) is built into ViuCore; otherwise Tibber, Nord Pool or EPEX Spot | – / Built-in / HACS |
+| Vehicle | the manufacturer's integration, e.g. Tesla, FordPass, Kia/Hyundai | Built-in or HACS |
+| Agenda, family calendar | calendars, e.g. Google Calendar, CalDAV, Local Calendar | Built-in |
+| Waste collection | a collection calendar, e.g. **Waste Collection Schedule** or an ICS calendar | HACS / Built-in |
+| Shopping list / tasks | a to-do list, e.g. Shopping list, Bring!, Todoist | Built-in |
+| Windows & doors, room climate, notice | contact and climate sensors of your devices | Built-in or HACS |
+| Who's home? | persons with the Home Assistant companion app | Built-in |
+| Appliance status (washer etc.) | power metering, e.g. a smart plug | Built-in or HACS |
+| Server hardware | System Monitor (HA host), Synology DSM, FRITZ!Box Tools or Glances | Built-in |
+| Internet | Speedtest.net, FRITZ!Box Tools or UniFi Network | Built-in |
+| Network diagram, switch ports, access points, firewall & VLANs | nothing – ViuCore reads directly with a UniFi API key | – |
+| Photo frame | nothing – own photos, Immich, Synology Photos, Google Photos or OneDrive directly | – |
+
+> [!TIP]
+> ViuCore handles the rest: the setup assistant and the widget editor only offer matching entities.
+
 ---
 
 ## 2. Install

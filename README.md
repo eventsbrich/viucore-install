@@ -83,6 +83,41 @@ ViuCore läuft auf einem kleinen Rechner in deinem Heimnetz – zum Beispiel ein
 
 Tablets und Handys müssen im **Heimnetz** sein, nicht im Gast-WLAN.
 
+### Was in Home Assistant nötig ist
+
+ViuCore zeigt, was Home Assistant kennt. Viele Widgets brauchen deshalb nur die passende Integration, die du ohnehin für dein Gerät nutzt. **Eingebaut** = direkt in Home Assistant unter *Einstellungen → Geräte & Dienste*, **HACS** = über den Community-Store, **Add-on** = Home-Assistant-Add-on oder eigener Dienst.
+
+| Funktion | Braucht in Home Assistant | Woher |
+|---|---|---|
+| Uhr, Text, Countdown, Gäste-WLAN, Webseite, Menü, Familien-Board, Essensplan | nichts | – |
+| Wetter, Vorhersage | eine Wetter-Integration, z. B. Met.no (Standard), OpenWeatherMap, DWD | Eingebaut |
+| Sonne & Mond, Haus 3D | Sonne (`sun`, Standard) | Eingebaut |
+| Licht, Schalter, Szenen, Rollos, Thermostate, Lüfter, Auswahl | die Integration deiner Geräte, z. B. Homematic, Zigbee, Shelly, Hue | Eingebaut oder HACS |
+| Saugroboter, Rasenmäher | Integration des Herstellers, z. B. Ecovacs, Roborock, Landroid Cloud | Eingebaut oder HACS |
+| Timer | Helfer „Timer“ | Eingebaut |
+| Musik / Medien | jeder Mediaplayer, z. B. Sonos, Spotify, Cast | Eingebaut |
+| Alexa | **Alexa Devices** oder **Alexa Media Player** (zeigt auch Titel, Cover, Wecker) | Eingebaut / HACS |
+| Sprachassistent | Home Assistant Assist; für Claude als Agent die Integration **Anthropic** | Eingebaut |
+| Flow starten | Node-RED oder n8n | Add-on |
+| Schloss & Tor, Alarmanlage, Kamera | Integration des Schlosses, der Alarmanlage bzw. Kamera | Eingebaut oder HACS |
+| Energiefluss, Akku, Anzeige, Verlauf, Wert, Werteliste | Sensoren für Leistung und Energie, z. B. Huawei Solar, SMA, Fronius, Shelly, Zählerauslesung | Eingebaut oder HACS |
+| Messkonzept 8 | zwei Zähler (Haus und Wärmepumpe) mit Bezug und Einspeisung | Eingebaut oder HACS |
+| Strompreis | aWATTar (DE/AT) ist in ViuCore eingebaut; sonst Tibber, Nord Pool oder EPEX Spot | – / Eingebaut / HACS |
+| Fahrzeug | Integration des Herstellers, z. B. Tesla, FordPass, Kia/Hyundai | Eingebaut oder HACS |
+| Termine, Familienkalender | Kalender, z. B. Google Kalender, CalDAV, Lokaler Kalender | Eingebaut |
+| Müllabfuhr | Abfuhrkalender, z. B. **Waste Collection Schedule** oder ein ICS-Kalender | HACS / Eingebaut |
+| Einkaufsliste / Aufgaben | eine To-do-Liste, z. B. Einkaufsliste, Bring!, Todoist | Eingebaut |
+| Fenster & Türen, Raumklima, Hinweis | Kontakt- und Klimasensoren deiner Geräte | Eingebaut oder HACS |
+| Wer ist da? | Personen mit der Home-Assistant-App am Handy | Eingebaut |
+| Gerätestatus (Waschmaschine & Co.) | Leistungsmessung, z. B. smarte Steckdose | Eingebaut oder HACS |
+| Server-Hardware | System Monitor (HA-Host), Synology DSM, FRITZ!Box Tools oder Glances | Eingebaut |
+| Internet | Speedtest.net, FRITZ!Box Tools oder UniFi Network | Eingebaut |
+| Netzwerkdiagramm, Switch-Ports, Access Points, Firewall & VLANs | nichts – ViuCore liest direkt mit einem UniFi-API-Schlüssel | – |
+| Fotorahmen | nichts – eigene Fotos, Immich, Synology Photos, Google Fotos oder OneDrive direkt | – |
+
+> [!TIP]
+> Den Rest erkennt ViuCore selbst: Im Einrichtungs-Assistenten und beim Hinzufügen eines Widgets werden nur passende Entitäten angeboten.
+
 ---
 
 ## 2. Installieren
