@@ -6,7 +6,8 @@
 
 <p align="center">
   <b>Tablets on the wall that show what is going on at home</b> – energy, weather, devices, cameras –<br>
-  and switch lights, blinds and more with a single tap. Runs in your home, no cloud.
+  and switch lights, blinds and more with a single tap. Runs in your home, no cloud.<br>
+  <b>Free software (AGPL-3.0), free of charge, no subscription</b> – source code: <a href="https://github.com/eventsbrich/viucore">eventsbrich/viucore</a>
 </p>
 
 <p align="center">
@@ -174,7 +175,6 @@ Open the address shown in your PC's browser, e.g. `http://192.168.1.20:8080`. Th
 - Enter the **setup code** from the installation (case and hyphen don't matter)
 - **User name** and **password** (at least 8 characters) – this is your admin login
 - **Greeting**, e.g. "The Millers" – appears on the start pages
-- Read the **license terms** and tick the box
 
 Then **create the account**.
 
@@ -297,7 +297,7 @@ Under **Administration → HTTPS** you switch on an encrypted connection in your
 | `Port 8080 is already in use` | `bash install.sh --port 8090`, then `http://<computer>:8090` |
 | `docker: permission denied` | log out and back in once, or prefix with `sudo` |
 | Setup code lost | `docker logs viucore \| grep -i code` or `~/viucore/data/einrichtungscode.txt` |
-| "Create account" does not continue | tick the license terms; password at least 8 characters, both entries identical |
+| "Create account" does not continue | password at least 8 characters, both entries identical; check the setup code |
 | Home Assistant is not found | enter the address manually, e.g. `http://192.168.1.10:8123` – don't forget port `8123` |
 | Tablet shows no code | Is the tablet in the same network as ViuCore (not the guest Wi-Fi)? Otherwise open `http://<computer>:8080/d` in the browser |
 | ViuCore does not respond | check the log: `cd ~/viucore && docker compose logs viucore` |
@@ -319,7 +319,7 @@ Best download a backup under *Administration → Backup* first.
 
 ## 10. License, feedback and support
 
-- **License:** ViuCore is not open-source software. The terms of use are available after installation at `http://<computer>:8080/lizenz`. License keys are currently **not required** – all features and any number of tablets.
+- **License:** ViuCore is free software and free of charge – **GNU AGPL-3.0-or-later**. No license key, no trial period, any number of tablets. Source code and license text: [github.com/eventsbrich/viucore](https://github.com/eventsbrich/viucore); after installation also at `http://<computer>:8080/lizenz`.
 - **Feedback & wishes:** in ViuCore under *Administration → Feedback & wishes* or directly [here on GitHub](https://github.com/eventsbrich/viucore-install/issues). Vote for wishes with 👍.
 - **Found a security issue?** Please don't post it publicly – e-mail events@brich.me.
 
