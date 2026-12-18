@@ -5,6 +5,11 @@
 </p>
 
 <p align="center">
+  <a href="https://www.paypal.me/DennisBrich"><img src="https://img.shields.io/badge/Donate_with_PayPal-ffc439?style=for-the-badge&logo=paypal&logoColor=111111&labelColor=ffc439" alt="Donate with PayPal"></a><br>
+  <sub>ViuCore is free – if you like it, a donation makes me happy.</sub>
+</p>
+
+<p align="center">
   <b>Tablets on the wall that show what is going on at home</b> – energy, weather, devices, cameras –<br>
   and switch lights, blinds and more with a single tap. Runs in your home, no cloud.<br>
   <b>Free software (AGPL-3.0), free of charge, no subscription</b> – source code: <a href="https://github.com/eventsbrich/viucore">eventsbrich/viucore</a>
@@ -323,8 +328,3 @@ Best download a backup under *Administration → Backup* first.
 - **Feedback & wishes:** in ViuCore under *Administration → Feedback & wishes* or directly [here on GitHub](https://github.com/eventsbrich/viucore-install/issues). Vote for wishes with 👍.
 - **Found a security issue?** Please don't post it publicly – e-mail events@brich.me.
 
-<p align="center">
-  <br>
-  Like ViuCore? A donation makes me happy:<br><br>
-  <a href="https://www.paypal.me/DennisBrich"><img src="https://img.shields.io/badge/Donate_with_PayPal-ffc439?style=for-the-badge&logo=paypal&logoColor=111111&labelColor=ffc439" alt="Donate with PayPal"></a>
-</p>
