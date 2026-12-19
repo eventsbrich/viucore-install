@@ -20,11 +20,11 @@
   <a href="#3-der-einrichtungs-assistent"><b>Einrichtung</b></a> ·
   <a href="#4-tablet-an-die-wand"><b>Tablet</b></a> ·
   <a href="#8-hilfe-bei-problemen"><b>Hilfe</b></a> ·
-  <a href="https://github.com/eventsbrich/viucore-install/issues"><b>Feedback</b></a>
+  <a href="https://github.com/eventsbrich/viucore/issues"><b>Feedback</b></a>
 </p>
 
 > [!NOTE]
-> **ViuCore ist eine Beta-Version.** Funktionen können sich noch ändern, Fehler sind möglich – bitte regelmäßig sichern (Verwaltung → Sicherung) und Probleme oder Wünsche [hier melden](https://github.com/eventsbrich/viucore-install/issues).
+> **ViuCore ist eine Beta-Version.** Funktionen können sich noch ändern, Fehler sind möglich – bitte regelmäßig sichern (Verwaltung → Sicherung) und Probleme oder Wünsche [hier melden](https://github.com/eventsbrich/viucore/issues).
 
 ---
 
@@ -310,7 +310,7 @@ Unter **Verwaltung → HTTPS** schaltest du eine verschlüsselte Verbindung im H
 | Tablet zeigt keinen Code | Tablet im selben Netz wie ViuCore (nicht im Gast-WLAN)? Sonst im Browser `http://<rechner>:8080/d` öffnen |
 | ViuCore antwortet nicht | Protokoll ansehen: `cd ~/viucore && docker compose logs viucore` |
 
-Nicht dabei? [Problem melden](https://github.com/eventsbrich/viucore-install/issues/new?title=%5BFehler%5D%20&labels=fehler) – oder in ViuCore unter *Verwaltung → Feedback & Wünsche*.
+Nicht dabei? [Problem melden](https://github.com/eventsbrich/viucore/issues/new?title=%5BFehler%5D%20&labels=fehler) – oder in ViuCore unter *Verwaltung → Feedback & Wünsche*.
 
 ---
 
@@ -328,6 +328,6 @@ Vorher am besten unter *Verwaltung → Sicherung* eine Sicherung herunterladen.
 ## 10. Lizenz, Feedback und Unterstützung
 
 - **Lizenz:** ViuCore ist freie Software und kostenlos – **GNU AGPL-3.0-or-later**. Kein Lizenzschlüssel, keine Testphase, beliebig viele Tablets. Quellcode und Lizenztext: [github.com/eventsbrich/viucore](https://github.com/eventsbrich/viucore) (deutsche Kurzfassung in [LIZENZ.md](https://github.com/eventsbrich/viucore/blob/main/LIZENZ.md)); nach der Installation auch unter `http://<rechner>:8080/lizenz`.
-- **Feedback & Wünsche:** in ViuCore unter *Verwaltung → Feedback & Wünsche* oder direkt [hier auf GitHub](https://github.com/eventsbrich/viucore-install/issues). Für Wünsche mit 👍 abstimmen.
+- **Feedback & Wünsche:** in ViuCore unter *Verwaltung → Feedback & Wünsche* oder direkt [hier auf GitHub](https://github.com/eventsbrich/viucore/issues). Für Wünsche mit 👍 abstimmen.
 - **Sicherheitslücke gefunden?** Bitte nicht öffentlich, sondern per E-Mail an events@brich.me.
 
